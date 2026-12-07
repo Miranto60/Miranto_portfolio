@@ -216,12 +216,6 @@ dialog[open]{animation:pop .35s both}
   <div class="head"><h2>Contactez-moi</h2><p>Une idée ou un projet ? Parlons-en.</p></div>
   <div class="contact">
     <div class="info" id="info"><div><h4>Adresse</h4><p>Antananarivo, Madagascar</p></div></div>
-    <form id="form" hidden>
-      <label>Votre nom<input name="nom" required autocomplete="name"></label>
-      <label>Votre e-mail<input name="mail" type="email" required autocomplete="email"></label>
-      <label>Votre message<textarea name="msg" required></textarea></label>
-      <button class="btn main" type="submit">Envoyer mon message</button>
-    </form>
   </div>
 </div></section>
 
@@ -338,7 +332,6 @@ if(CONFIG.linkedin)line("LinkedIn","Mon profil LinkedIn",CONFIG.linkedin);
 if(CONFIG.github)line("GitHub","Mon profil GitHub",CONFIG.github);
 if(CONFIG.facebook)line("Facebook","Ma page Facebook",CONFIG.facebook);
 if(!CONFIG.email&&!CONFIG.telephone)info.appendChild(el("p","soon","Autres coordonnées bientôt disponibles."));
-if(CONFIG.email){var f=document.getElementById("form");f.hidden=false;f.onsubmit=function(e){e.preventDefault();var d=new FormData(f);location.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Message de "+d.get("nom"))+"&body="+encodeURIComponent(d.get("msg")+"\n\n"+d.get("nom")+" ("+d.get("mail")+")")}}
 /* Animations au défilement (désactivées si l’appareil demande moins de mouvement) */
 var calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 var topbar=document.querySelector("header.top");
